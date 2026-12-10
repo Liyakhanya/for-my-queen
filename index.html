@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Something For You ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --pink: #e99bb5;
+  --dark: #704052;
+  --light: #fff1f5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(145deg, #fff0f5, #fce0e9, #fff7f9);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 92%;
+  max-width: 480px;
+  margin: 35px auto;
+  padding: 28px 22px;
+}
+
+.eyebrow {
+  letter-spacing: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #bb718e;
+  margin-bottom: 18px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+h1 {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 24px;
+  color: #986c7c;
+}
+
+.photo-frame {
+  background: white;
+  padding: 9px;
+  border-radius: 24px;
+  transform: rotate(-2deg);
+  box-shadow: 0 15px 35px #9c536b20;
+  margin: 20px auto 30px;
+  max-width: 330px;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 17px;
+  display: block;
+}
+
+.photo-caption {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 16px;
+  padding: 12px 0 5px;
+}
+
+.card {
+  background: rgba(255,255,255,0.8);
+  padding: 24px 20px;
+  border-radius: 23px;
+  margin: 20px 0;
+  box-shadow: 0 8px 25px #b56c8010;
+}
+
+.card h2 {
+  font-size: 23px;
+  margin-bottom: 13px;
+}
+
+.card p {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 15px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  background: var(--pink);
+  color: white;
+  transition: 0.25s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 15px #c16c882c;
+}
+
+button.secondary {
+  background: white;
+  color: #a45e79;
+  border: 1px solid #f1d2dd;
+}
+
+.message {
+  display: none;
+  background: #fff1f5;
+  border: 1px solid #f7dce5;
+  padding: 22px;
+  border-radius: 20px;
+  margin: 18px 0;
+  animation: fade 0.5s ease;
+}
+
+.message h2 {
+  margin-bottom: 12px;
+}
+
+.message p {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+@keyframes fade {
+  from {opacity: 0; transform: translateY(12px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: floatUp 5s linear forwards;
+  z-index: 5;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+footer {
+  font-size: 12px;
+  line-height: 2;
+  color: #b77c91;
+  padding: 30px 0;
+}
+
+.signature {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-style: italic;
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <div class="eyebrow">A LITTLE SOMETHING FOR YOU ♡</div>
+
+  <h1>Hey, my queen ❤️</h1>
+
+  <p class="subtitle">
+    I wanted to make you something.
+    A little reminder that you're special.
+  </p>
+
+  <!-- HER PHOTO -->
+  <div class="photo-frame">
+    <img src="queen.webp" alt="My beautiful queen">
+    <div class="photo-caption">My favourite smile ♡</div>
+  </div>
+
+  <div class="card">
+    <h2>A little reminder</h2>
+    <p>
+      You're beautiful, you're appreciated,
+      and you deserve all the love and happiness
+      in the world.
+    </p>
+    <p style="margin-top:12px">
+      And yes, that includes being spoiled
+      a little extra. You deserve it. ❤️
+    </p>
+  </div>
+
+  <div class="buttons">
+
+    <button onclick="showMessage('letter')">
+      💌 Open your letter
+    </button>
+
+    <button class="secondary" onclick="showMessage('smile')">
+      🥹 I need a smile
+    </button>
+
+    <button class="secondary" onclick="showMessage('love')">
+      ❤️ Remind me I'm loved
+    </button>
+
+    <button class="secondary" onclick="hug()">
+      🫂 Send me a virtual hug
+    </button>
+
+  </div>
+
+  <!-- LOVE LETTER -->
+  <div class="message" id="letter">
+    <h2>A letter for you 💌</h2>
+
+    <p>
+      My queen, I hope you know how special you are
+      and how much you mean to me.
+    </p>
+
+    <p style="margin-top:12px">
+      If I could cure whatever it is that's making
+      you feel this way, trust me, I'd have you
+      feeling brand new already.
+    </p>
+
+    <p style="margin-top:12px">
+      Unfortunately, I'm a boyfriend in training,
+      not a doctor. 😂❤️
+    </p>
+
+    <p style="margin-top:12px">
+      Until then, get some rest, take care of yourself
+      and remember that someone is thinking about you.
+    </p>
+
+    <p style="margin-top:12px">
+      I hope this little corner of the internet
+      makes you smile whenever you visit.
+    </p>
+
+    <p style="margin-top:20px">
+      With love,<br>
+      <strong>Young Klout ❤️</strong>
+    </p>
+  </div>
+
+  <!-- SMILE -->
+  <div class="message" id="smile">
+    <h2>HEY YOU! 🥰</h2>
+    <p>
+      Just checking if you're smiling yet.
+      If not, I'm going to need you to cooperate.
+      It's literally in your job description
+      to be cute. 😂❤️
+    </p>
+  </div>
+
+  <!-- LOVE -->
+  <div class="message" id="love">
+    <h2>Never forget ❤️</h2>
+    <p>
+      You are appreciated.<br>
+      You are cherished.<br>
+      You are beautiful.<br>
+      You are enough.<br><br>
+      And somebody is very lucky to have you.
+    </p>
+  </div>
+
+  <!-- HUG -->
+  <div class="message" id="hug">
+    <h2>Sending the biggest hug! 🫂</h2>
+    <p>
+      Imagine me wrapping my arms around you
+      and refusing to let go for at least
+      10 business days. 😂❤️
+    </p>
+  </div>
+
+  <footer>
+    Made with a little extra love.
+    <div class="signature">Young Klout ♡</div>
+    <p>Just for you.</p>
+  </footer>
+
+</main>
+
+<script>
+
+function showMessage(id) {
+  document.querySelectorAll('.message').forEach(
+    box => box.style.display = 'none'
+  );
+
+  const selected = document.getElementById(id);
+  selected.style.display = 'block';
+
+  selected.scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+
+  makeHearts();
+}
+
+function hug() {
+  showMessage('hug');
+  makeHearts();
+}
+
+function makeHearts() {
+  for(let i = 0; i < 12; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = ['❤️','💕','💗','💖'][Math.floor(Math.random()*4)];
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (3 + Math.random()*3) + 's';
+    heart.style.fontSize = (15 + Math.random()*20) + 'px';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }
+}
+
+</script>
+
+</body>
+</html>
